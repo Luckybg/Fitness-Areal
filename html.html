@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фитнес АРЕАЛ - Алекс Георгиев</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Фитнес АРЕАЛ</h1>
+    <nav>
+        <ul>
+            <li><a href="#home">Начало</a></li>
+            <li><a href="#about">За нас</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#gallery">Галерия</a></li>
+            <li><a href="#contact">Контакти</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-text">
+        <h2>Добре дошли във Фитнес АРЕАЛ!</h2>
+        <p>Твоето място за сила, енергия и мотивация 💪</p>
+        <a href="#services" class="btn">Разгледай нашите услуги</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2>За нас</h2>
+    <p>Фитнес АРЕАЛ е основан от Алекс Георгиев с мисията да създаде достъпно и мотивиращо място за тренировки. 
+    Нашият треньор Марио ще ти помогне да постигнеш целите си с професионални тренировки и персонални хранителни режими.</p>
+
+    <div class="trainer">
+        <img src="images/trainer.jpg" alt="Треньор Марио">
+        <h3>Треньор Марио</h3>
+        <p>Сертифициран инструктор с 7 години опит.</p>
+    </div>
+</section>
+
+<section id="services">
+    <h2>Нашите услуги</h2>
+    <div class="service-container">
+        <div class="service-card">
+            <h3>Фитнес карти</h3>
+            <p>Месечни, тримесечни и годишни карти с достъп до всички зони.</p>
+            <a href="#" class="btn">Купи</a>
+        </div>
+        <div class="service-card">
+            <h3>Хранителни режими</h3>
+            <p>Индивидуално изготвени режими според твоите цели.</p>
+            <a href="#" class="btn">Поръчай</a>
+        </div>
+        <div class="service-card">
+            <h3>Персонални тренировки</h3>
+            <p>Тренирай с професионален инструктор за максимални резултати.</p>
+            <a href="#" class="btn">Запиши се</a>
+        </div>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Нашият фитнес</h2>
+    <div class="gallery">
+        <img src="images/gym.png" alt="Фитнес зала">
+        <img src="images/gym2.jpg" alt="Тежести">
+        <img src="images/gym3.jpg" alt="Зона за кардио">
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Контакти</h2>
+    <p>📍 Адрес: гр. София, ул. Спортна 12</p>
+    <p>📞 Телефон: 0899 123 456</p>
+    <p>✉️ Имейл: arealfitness@gmail.com</p>
+</section>
+<section id="hours">
+  <h2>Работно време</h2>
+  <div class="hours-container">
+    <div class="hour-box">
+      <h3>Понеделник - Петък</h3>
+      <p>06:00 - 22:00</p>
+    </div>
+    <div class="hour-box">
+      <h3>Събота</h3>
+      <p>08:00 - 20:00</p>
+    </div>
+    <div class="hour-box">
+      <h3>Неделя</h3>
+      <p>10:00 - 18:00</p>
+    </div>
+  </div>
+</section>
+<section id="reviews">
+  <h2>Отзиви от нашите клиенти</h2>
+  <div class="reviews-container">
+    <div class="review-card active">
+      <p>"Фитнес АРЕАЛ е моето любимо място за тренировки! Атмосферата е супер мотивираща."</p>
+      <h4>- Иван Петров</h4>
+    </div>
+    <div class="review-card">
+      <p>"Треньор Марио ми помогна да постигна целите си бързо и безопасно."</p>
+      <h4>- Мария Георгиева</h4>
+    </div>
+    <div class="review-card">
+      <p>"Обичам разнообразието от фитнес карти и хранителни режими. Препоръчвам го!"</p>
+      <h4>- Димитър Стоянов</h4>
+    </div>
+  </div>
+</section>
+
+
+<!-- Модален прозорец -->
+<div id="modalForm" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2 id="modalTitle">Запиши се / Купи карта</h2>
+    <p id="modalDesc"></p>
+    <p id="modalPrice"></p>
+    <form id="orderForm">
+      <label>Име:</label>
+      <input type="text" placeholder="Твоето име" required>
+      <label>Имейл:</label>
+      <input type="email" placeholder="Имейл" required>
+      <input type="hidden" id="selectedService" name="service">
+      <button type="submit" class="btn">Изпрати</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// Динамичен модал
+const modal = document.getElementById("modalForm");
+const modalTitle = document.getElementById("modalTitle");
+const modalDesc = document.getElementById("modalDesc");
+const modalPrice = document.getElementById("modalPrice");
+const selectedServiceInput = document.getElementById("selectedService");
+const btns = document.querySelectorAll(".btn");
+const span = document.querySelector(".close");
+const form = document.getElementById("orderForm");
+
+// Данни за картите и услугите
+const serviceData = {
+  "Фитнес карти": { desc: "Месечни, тримесечни и годишни карти с достъп до всички зони.", price: "Normal:49 лв / месец, Premium:89 лв / месец, VIP:129 лв / месец" },
+  "Хранителни режими": { desc: "Индивидуален хранителен режим, съобразен с твоите цели.", price: "40-60 лв / режим" },
+  "Персонални тренировки": { desc: "Индивидуална тренировка с треньор Марио, проследяване на напредъка.", price: "50 лв / сесия" }
+};
+
+// Отваряне на модала с информация
+btns.forEach(btn => btn.addEventListener("click", e => {
+  e.preventDefault();
+  const serviceName = btn.parentElement.querySelector("h3")?.innerText || "Услуга";
+  const data = serviceData[serviceName] || { desc: "", price: "" };
+  modalTitle.innerText = serviceName;
+  modalDesc.innerText = data.desc;
+  modalPrice.innerText = data.price;
+  selectedServiceInput.value = serviceName;
+  modal.style.display = "flex";
+}));
+
+// Затваряне на модала
+span.onclick = () => modal.style.display = "none";
+window.onclick = e => { if(e.target == modal) modal.style.display = "none"; }
+
+// Обработка на формата
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  alert(`Благодарим! Вашата поръчка/записване за "${selectedServiceInput.value}" е изпратена успешно!`);
+  form.reset();
+  modal.style.display = "none";
+});
+</script>
+
+<script>
+let currentReview = 0;
+const reviews = document.querySelectorAll(".review-card");
+
+function showReview(index) {
+  reviews.forEach((r, i) => r.classList.remove("active"));
+  reviews[index].classList.add("active");
+}
+
+function nextReview() {
+  currentReview = (currentReview + 1) % reviews.length;
+  showReview(currentReview);
+}
+
+showReview(currentReview);
+setInterval(nextReview, 4000);  
+</script>
+
+
+</body>
+</html>
